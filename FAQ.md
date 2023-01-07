@@ -47,19 +47,19 @@
 
 ### Error: `database is locked`
 
-    When you get an database is locked. Please use the following options.
+When you get an database is locked. Please use the following options.
 
-    Add to DSN: `cache=shared`
+Add to DSN: `cache=shared`
 
-    Example:
-    ```go
-    db, err := sql.Open("sqlite3", "file:locked.sqlite?cache=shared")
-    ```
+Example:
+```go
+db, err := sql.Open("sqlite3", "file:locked.sqlite?cache=shared")
+```
 
-    Second please set the database connections of the SQL package to 1.
+Second please set the database connections of the SQL package to 1.
     
-    ```go
-    db.SetMaxOpenConn(1)
-    ```
+```go
+db.SetMaxOpenConn(1)
+```
 
-    More information see [#209](https://github.com/mattn/go-sqlite3/issues/209)
+More information see [#209](https://github.com/mattn/go-sqlite3/issues/209)
