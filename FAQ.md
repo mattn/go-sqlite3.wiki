@@ -61,5 +61,20 @@ Second please set the database connections of the SQL package to 1.
 ```go
 db.SetMaxOpenConn(1)
 ```
+### Error: `database is locked (5) (SQLITE_BUSY) ` with [Microsoft SMB Protocol](https://learn.microsoft.com/en-my/windows/win32/fileio/microsoft-smb-protocol-dialects)
+When you're developing on Windows, SMB sharing files, and running code on virtual machines
+Configure the Example:
+```YAML
+- map: E:/gocode
+      to: /home/vagrant/gocode
+      type: "smb"
+```
+Example database path "/home/vagrant/gocode/db.sqlite3"
+
+**Move the database file to a non-SMB path**
+Example :
+```shell
+mv /home/vagrant/gocode/db.sqlite3 /home/vagrant/db
+```
 
 More information see [#209](https://github.com/mattn/go-sqlite3/issues/209)
